@@ -1,0 +1,5 @@
+.lock-toggle {
+  cursor: pointer;
+  user-select: none;
+  font-size: 1.1rem;
+}

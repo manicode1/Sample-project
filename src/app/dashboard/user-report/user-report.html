@@ -1,0 +1,141 @@
+
+<div class="row mb-3">
+  <div class="col-md-4">
+    <div class="input-group">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Search by name, email or role"
+        [(ngModel)]="searchText"
+        (input)="onSearch()"
+      />
+      <span
+        class="input-group-text bg-white"
+        style="cursor:pointer"
+        (click)="onSearch()"
+      >
+        🔍
+      </span>
+    </div>
+  </div>
+</div>
+
+
+<div class="card shadow-sm mt-4">
+  <div class="card-header bg-white">
+    <h5 class="mb-0 text-primary">User Registration Report</h5>
+  </div>
+
+  <div class="card-body p-0">
+    <table class="table table-bordered table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>S.No</th>
+          <th>Full Name</th>
+          <th>Email</th>
+          <th>Role</th>
+
+          
+          <th>
+            Status
+            <label class="switch ms-2">
+              <input
+                type="checkbox"
+                [(ngModel)]="showActiveOnly"
+                (change)="filterByStatus()"
+              />
+              <span class="slider"></span>
+            </label>
+            <small class="ms-1">
+              {{ showActiveOnly ? 'Active' : 'Inactive' }}
+            </small>
+          </th>
+
+          <th>Created Date</th>
+          
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let user of users; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ user.fullName }}</td>
+
+          
+          <td>
+            <span *ngIf="!user.isEditing">
+              {{ user.email }}
+            </span>
+
+            <input
+              *ngIf="user.isEditing"
+              type="email"
+              class="form-control form-control-sm"
+              [(ngModel)]="user.tempEmail"
+            />
+          </td>
+
+          <td>{{ user.role }}</td>
+
+          <td>
+            <span
+              class="badge"
+              [ngClass]="user.status === 'Active' ? 'bg-success' : 'bg-danger'">
+              {{ user.status }}
+            </span>
+          </td>
+
+          <td>{{ user.createdAt | date:'dd-MM-yyyy' }}</td>
+          
+
+          
+          <td>
+            
+            <button
+              *ngIf="!user.isEditing"
+              class="btn btn-sm btn-outline-primary me-1"
+              (click)="editUser(user)">
+              Edit
+            </button>
+
+            
+            <button
+              *ngIf="user.isEditing"
+              class="btn btn-sm btn-success me-1"
+              (click)="saveUser(user)">
+              Save
+            </button>
+
+            
+            <button
+              *ngIf="user.isEditing"
+              class="btn btn-sm btn-secondary me-1"
+              (click)="cancelEdit(user)">
+              Cancel
+            </button>
+
+            
+            <button
+              *ngIf="!user.isEditing"
+              class="btn btn-sm btn-outline-danger"
+              (click)="deleteUser(user)">
+              Delete
+            </button>
+             <button
+             class="btn btn-sm btn-outline-info"
+             (click)="viewUser(user)">
+              View
+             </button>
+          </td>
+        </tr>
+
+        <tr *ngIf="users.length === 0">
+          <td colspan="7" class="text-center text-muted">
+            No records found
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

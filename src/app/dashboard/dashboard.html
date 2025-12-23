@@ -1,0 +1,73 @@
+<div class="container mt-4">
+
+  
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-success fw-bold">Dashboard</h2>
+    <button class="btn btn-outline-danger btn-sm" (click)="logout()">
+      Logout
+    </button>
+  </div>
+
+  
+  <div class="card shadow-sm mb-4 border-0">
+    <div class="card-body bg-light rounded">
+      <h5 class="card-title">Welcome 🎉</h5>
+      <p class="card-text mb-0">
+        You have successfully logged in.
+      </p>
+    </div>
+  </div>
+
+
+  <div class="row">
+
+  
+    <div class="col-md-3 mb-3">
+      <div class="card dashboard-card text-center shadow-sm h-100">
+        <div class="card-body">
+          <h5 class="card-title">Profile</h5>
+          <p class="card-text">View & update profile</p>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="col-md-3 mb-3">
+      <div class="card dashboard-card text-center shadow-sm h-100">
+        <div class="card-body">
+          <h5 class="card-title">Settings</h5>
+          <p class="card-text">Account settings</p>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="col-md-3 mb-3">
+      <div class="card dashboard-card text-center shadow-sm h-100">
+        <div class="card-body">
+          <h5 class="card-title">Activity</h5>
+          <p class="card-text">Recent login activity</p>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="col-md-3 mb-3">
+      <div
+        class="card dashboard-card text-center shadow-sm h-100 report-card"
+        routerLink="/dashboard/user-report"
+        style="cursor:pointer"
+      >
+        <div class="card-body">
+          <h5 class="card-title text-primary">User Report</h5>
+          <p class="card-text">View registered users</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+
+<router-outlet></router-outlet>

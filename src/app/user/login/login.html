@@ -1,0 +1,71 @@
+<div class="mb-4">
+ <h2 class = "text-success" >
+  Sign in
+ </h2>
+ <div>
+  Don't have an account? 
+  <a routerLink="/registration" class="text-decoration-none fw-medium text-success d-inline-block">Sign up </a>
+    
+ </div>
+</div>
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+     <div class="mb-3">
+    <input
+      class="form-control bg-body-secondary"
+      placeholder="Email"
+      formControlName="email">
+  </div>
+
+  <div
+    class="error-feedback"
+    *ngIf="form.controls['email']?.invalid && form.controls['email']?.dirty">
+    Please enter a valid email format.
+  </div>
+    
+    
+   <div class="mb-3 position-relative">
+  <input
+    [type]="showPassword ? 'text' : 'password'"
+    class="form-control bg-body-secondary pe-5"
+    placeholder="Password"
+    formControlName="password">
+
+  <span
+    class="lock-toggle"
+    (click)="showPassword = !showPassword">
+    {{ showPassword ? '🔓' : '🔒' }}
+  </span>
+</div>
+ <div
+    class="error-feedback"
+    *ngIf="form.controls['password']?.invalid && form.controls['password']?.dirty">
+
+    <ng-container [ngSwitch]="form.get('password')?.errors | firstkey">
+
+      <div *ngSwitchCase="'required'">
+        Please enter your password.
+      </div>
+
+      <div *ngSwitchCase="'minlength'">
+        At least 6 characters required.
+      </div>
+
+      <div *ngSwitchCase="'pattern'">
+        Password must contain at least one uppercase letter,
+        one lowercase letter, one number, and one special character.
+      </div>
+
+      <div *ngSwitchCase="'maxlength'">
+        Maximum 20 characters allowed.
+      </div>
+
+    </ng-container>
+  </div>
+ 
+  <div class="mt-4">
+    <button type="submit" class="btn btn-success w-100 rounded-3">
+        Login
+    </button>
+  </div>
+</form>
